@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import './App.css'
+import { useState } from "react";
+import "./App.css";
 
 function App() {
   // const [brand, setBrand] = useState("Ford")
@@ -11,8 +11,8 @@ function App() {
     brand: "Ford",
     model: "Mustang",
     year: "1964",
-    color: "red"
-  })
+    color: "red",
+  });
 
   return (
     <>
@@ -21,9 +21,18 @@ function App() {
         It is a {car.color} {car.model} from {car.year}
       </p>
 
-      {/* <button type='button' onClick={() => setColor("blue")}>Click me</button> */}
+      <button
+        type="button"
+        onClick={() =>
+          setCar((previousState) => {
+            return { ...previousState, color: "blue" };
+          })
+        }
+      >
+        Click me
+      </button>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
