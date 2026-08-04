@@ -301,3 +301,37 @@ function Component3() {
 
 we use the Context Provider to component that need to recieve props.
 
+## 4 - useRef
+* useRef hook allows to persist value between renders
+* useRef hook can store mutable value that does not cause re-render
+* useRef is often use to access DOM element
+
+```typescript
+import { useEffect, useRef, useState } from "react";
+import "./App.css";
+
+function App() {
+  const [inputValue, setInputValue] = useState("");
+  const previousInputValue = useRef("");
+
+  useEffect(() => {
+    previousInputValue.current = inputValue;
+  }, [inputValue]);
+  return (
+    <>
+      <input
+        type="text"
+        value={inputValue}
+        onChange={(e) => setInputValue(e.target.value)}
+      />
+      <h2>Current Value: {inputValue}</h2>
+      <h2>Previous Value: {previousInputValue.current}</h2>
+    </>
+  );
+}
+
+export default App;
+
+```
+
+## 5 - useReducer
